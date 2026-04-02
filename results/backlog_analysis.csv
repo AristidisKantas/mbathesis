@@ -1,0 +1,26 @@
+id,title,priority,suggested_owner_role,suggested_deadline_days,rationale,blockers,key_risks
+1,User login API,High,Backend Engineer,5,Core authentication capability and dependency for most login-related work.,,JWT/session design issues; Security flaws in auth flow
+2,Login UI page,High,Frontend Engineer,3,User-facing entry point for the core auth flow and blocked by the login API.,User login API,Validation edge cases; API integration mismatch
+6,Database schema setup,High,Backend Engineer,4,"Foundational work that enables auth, registration, sessions, and related backend features.",,Poor schema choices causing rework; Migration complexity
+8,Unit tests for auth API,High,QA Engineer,3,Needed to protect the authentication flow and reduce regression risk.,User login API,Insufficient edge-case coverage; Test fragility
+9,CI/CD pipeline setup,High,DevOps Engineer,6,"Key delivery enabler for repeatable builds, deploys, and staging readiness.",,Environment/configuration drift; Pipeline setup delays
+10,Fix login bug,High,Backend Engineer,2,Critical production-like issue affecting the core user flow and should be resolved first.,User login API,Underlying root cause may be broader than expected; Regression after fix
+14,Error handling middleware,High,Backend Engineer,2,Foundational reliability work that supports the API surface and reduces debugging risk.,User login API,Unhandled edge cases remain; May require refactoring handlers
+16,User registration API,High,Backend Engineer,5,"Major core feature and prerequisite for registration UI, roles, and downstream user management.",Database schema setup,Schema coupling; Validation/security defects
+17,Registration UI,High,Frontend Engineer,3,Completes the signup flow and depends directly on the registration API.,User registration API,Form validation issues; API contract changes
+18,Security audit,High,Security Engineer,7,Critical review for authentication and user management flows before broader release.,User login API; User registration API,Late discovery of vulnerabilities; Remediation scope expansion
+20,Deployment to staging,High,DevOps Engineer,3,Important integration milestone that validates the pipeline and deployability of completed work.,CI/CD pipeline setup,Environment configuration issues; Deployment failures
+24,End-to-end tests,High,QA Engineer,6,Essential validation for critical auth and registration flows before staging/release confidence.,Registration UI; Login UI page,Flaky tests; Environment dependency issues
+3,Password reset feature,Medium,Backend Engineer,4,"Important account recovery capability, but not as urgent as the main login path.",User login API; Email service integration,Email delivery failures; Token expiration/security handling
+4,Email service integration,Medium,Backend Engineer,4,Enables password reset and future transactional email workflows.,Password reset feature,Provider configuration issues; Deliverability and reliability problems
+11,Mobile responsiveness,Medium,Frontend Engineer,2,"Important usability improvement, especially for login and registration screens.",Login UI page,Layout regressions across breakpoints
+22,User roles system,Medium,Backend Engineer,7,"Important access-control feature, but best done after registration is in place.",User registration API,Permission model complexity; Security misconfiguration
+5,User profile page UI,Low,Frontend Engineer,2,"Useful follow-on feature, but not critical for initial auth delivery.",Login UI page,UI rework if auth/profile data changes
+7,API rate limiting,Low,Backend Engineer,3,"Valuable protection against abuse, but not a current delivery blocker.",User login API,False positives affecting usability; Incomplete coverage of abuse vectors
+12,Session timeout handling,Low,Backend Engineer,3,"Useful security and UX enhancement, but lower priority than core auth stabilization.",User login API,Session expiry edge cases; Unexpected logout behavior
+13,Logging system,Low,Backend Engineer,3,"Operationally valuable, but not required to complete the immediate core feature set.",,Inconsistent log standards; Extra overhead without immediate benefit
+15,Frontend unit tests,Low,QA Engineer,3,"Good quality improvement, but can follow core UI delivery.",Login UI page; User profile page UI,Coverage gaps; Maintenance burden
+19,Performance optimization,Low,Backend Engineer,5,Nice-to-have unless performance issues are proven; not required for first sprint delivery.,User login API,Premature optimization; Limited measurable impact
+21,Database indexing,Low,Backend Engineer,2,Optimization task that is useful after schema and query patterns are established.,Database schema setup,Indexes added too early or incorrectly; Limited benefit without real load data
+23,Admin dashboard UI,Low,Frontend Engineer,4,Depends on roles/permissions and is not critical for initial user-facing release.,User roles system,Changing admin requirements; Backend contract dependencies
+25,API documentation,Low,Backend Engineer,2,"Useful supporting work, but not a delivery blocker for the main sprint goal.",,Docs drift from implementation; Incomplete endpoint coverage

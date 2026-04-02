@@ -1,0 +1,26 @@
+id,title,description,business_value,urgency,complexity,dependencies,suggested_role
+1,User login API,Implement REST API for user authentication using JWT,High,High,Medium,None,Backend Engineer
+2,Login UI page,Create login form with validation and error handling,High,High,Low,1,Frontend Engineer
+3,Password reset feature,Allow users to reset password via email link,High,Medium,Medium,1,Backend Engineer
+4,Email service integration,Integrate email provider for transactional emails,Medium,Medium,Medium,3,Backend Engineer
+5,User profile page UI,Design and implement profile page layout,Medium,Low,Low,2,Frontend Engineer
+6,Database schema setup,Design initial database schema for users and sessions,High,High,Medium,None,Backend Engineer
+7,API rate limiting,Implement rate limiting to prevent abuse,Medium,Low,Medium,1,Backend Engineer
+8,Unit tests for auth API,Write unit tests for login and registration endpoints,High,Medium,Medium,1,QA Engineer
+9,CI/CD pipeline setup,Set up GitHub Actions pipeline for build and deploy,High,Medium,High,None,DevOps Engineer
+10,Fix login bug,Resolve issue where users cannot log in with valid credentials,High,High,Low,1,Backend Engineer
+11,Mobile responsiveness,Improve UI responsiveness for mobile devices,Medium,Medium,Low,2,Frontend Engineer
+12,Session timeout handling,Implement session expiration and refresh logic,Medium,Low,Medium,1,Backend Engineer
+13,Logging system,Add centralized logging for backend services,Medium,Low,Medium,None,Backend Engineer
+14,Error handling middleware,Create global error handling middleware,High,Medium,Low,1,Backend Engineer
+15,Frontend unit tests,Add tests for login and profile components,Medium,Low,Medium,2,QA Engineer
+16,User registration API,Implement user signup functionality,High,High,Medium,6,Backend Engineer
+17,Registration UI,Create frontend for user signup,High,High,Low,16,Frontend Engineer
+18,Security audit,Review application for common vulnerabilities,High,Medium,High,"1;16",Security Engineer
+19,Performance optimization,Improve API response time,Medium,Low,High,1,Backend Engineer
+20,Deployment to staging,Deploy application to staging environment,High,Medium,Medium,9,DevOps Engineer
+21,Database indexing,Optimize DB queries using indexes,Medium,Low,Medium,6,Backend Engineer
+22,User roles system,Implement roles and permissions,High,Medium,High,16,Backend Engineer
+23,Admin dashboard UI,Create admin panel for managing users,Medium,Low,Medium,22,Frontend Engineer
+24,End-to-end tests,Write E2E tests for critical flows,High,Medium,High,17,QA Engineer
+25,API documentation,Document endpoints using Swagger,Medium,Low,Low,None,Backend Engineer

@@ -1,0 +1,395 @@
+{
+  "project_name": "Software Project Management Thesis Demo",
+  "recommended_sprint_goal": "Stabilize authentication and delivery foundations, then ship the core login and registration flow with basic quality and deployment readiness.",
+  "tasks": [
+    {
+      "id": 1,
+      "title": "User login API",
+      "priority": "High",
+      "suggested_owner_role": "Backend Engineer",
+      "suggested_deadline_days": 5,
+      "rationale": "Core authentication capability and dependency for most login-related work.",
+      "blockers": [],
+      "key_risks": [
+        "JWT/session design issues",
+        "Security flaws in auth flow"
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Login UI page",
+      "priority": "High",
+      "suggested_owner_role": "Frontend Engineer",
+      "suggested_deadline_days": 3,
+      "rationale": "User-facing entry point for the core auth flow and blocked by the login API.",
+      "blockers": [
+        "User login API"
+      ],
+      "key_risks": [
+        "Validation edge cases",
+        "API integration mismatch"
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Password reset feature",
+      "priority": "Medium",
+      "suggested_owner_role": "Backend Engineer",
+      "suggested_deadline_days": 4,
+      "rationale": "Important account recovery capability, but not as urgent as the main login path.",
+      "blockers": [
+        "User login API",
+        "Email service integration"
+      ],
+      "key_risks": [
+        "Email delivery failures",
+        "Token expiration/security handling"
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Email service integration",
+      "priority": "Medium",
+      "suggested_owner_role": "Backend Engineer",
+      "suggested_deadline_days": 4,
+      "rationale": "Enables password reset and future transactional email workflows.",
+      "blockers": [
+        "Password reset feature"
+      ],
+      "key_risks": [
+        "Provider configuration issues",
+        "Deliverability and reliability problems"
+      ]
+    },
+    {
+      "id": 5,
+      "title": "User profile page UI",
+      "priority": "Low",
+      "suggested_owner_role": "Frontend Engineer",
+      "suggested_deadline_days": 2,
+      "rationale": "Useful follow-on feature, but not critical for initial auth delivery.",
+      "blockers": [
+        "Login UI page"
+      ],
+      "key_risks": [
+        "UI rework if auth/profile data changes"
+      ]
+    },
+    {
+      "id": 6,
+      "title": "Database schema setup",
+      "priority": "High",
+      "suggested_owner_role": "Backend Engineer",
+      "suggested_deadline_days": 4,
+      "rationale": "Foundational work that enables auth, registration, sessions, and related backend features.",
+      "blockers": [],
+      "key_risks": [
+        "Poor schema choices causing rework",
+        "Migration complexity"
+      ]
+    },
+    {
+      "id": 7,
+      "title": "API rate limiting",
+      "priority": "Low",
+      "suggested_owner_role": "Backend Engineer",
+      "suggested_deadline_days": 3,
+      "rationale": "Valuable protection against abuse, but not a current delivery blocker.",
+      "blockers": [
+        "User login API"
+      ],
+      "key_risks": [
+        "False positives affecting usability",
+        "Incomplete coverage of abuse vectors"
+      ]
+    },
+    {
+      "id": 8,
+      "title": "Unit tests for auth API",
+      "priority": "High",
+      "suggested_owner_role": "QA Engineer",
+      "suggested_deadline_days": 3,
+      "rationale": "Needed to protect the authentication flow and reduce regression risk.",
+      "blockers": [
+        "User login API"
+      ],
+      "key_risks": [
+        "Insufficient edge-case coverage",
+        "Test fragility"
+      ]
+    },
+    {
+      "id": 9,
+      "title": "CI/CD pipeline setup",
+      "priority": "High",
+      "suggested_owner_role": "DevOps Engineer",
+      "suggested_deadline_days": 6,
+      "rationale": "Key delivery enabler for repeatable builds, deploys, and staging readiness.",
+      "blockers": [],
+      "key_risks": [
+        "Environment/configuration drift",
+        "Pipeline setup delays"
+      ]
+    },
+    {
+      "id": 10,
+      "title": "Fix login bug",
+      "priority": "High",
+      "suggested_owner_role": "Backend Engineer",
+      "suggested_deadline_days": 2,
+      "rationale": "Critical production-like issue affecting the core user flow and should be resolved first.",
+      "blockers": [
+        "User login API"
+      ],
+      "key_risks": [
+        "Underlying root cause may be broader than expected",
+        "Regression after fix"
+      ]
+    },
+    {
+      "id": 11,
+      "title": "Mobile responsiveness",
+      "priority": "Medium",
+      "suggested_owner_role": "Frontend Engineer",
+      "suggested_deadline_days": 2,
+      "rationale": "Important usability improvement, especially for login and registration screens.",
+      "blockers": [
+        "Login UI page"
+      ],
+      "key_risks": [
+        "Layout regressions across breakpoints"
+      ]
+    },
+    {
+      "id": 12,
+      "title": "Session timeout handling",
+      "priority": "Low",
+      "suggested_owner_role": "Backend Engineer",
+      "suggested_deadline_days": 3,
+      "rationale": "Useful security and UX enhancement, but lower priority than core auth stabilization.",
+      "blockers": [
+        "User login API"
+      ],
+      "key_risks": [
+        "Session expiry edge cases",
+        "Unexpected logout behavior"
+      ]
+    },
+    {
+      "id": 13,
+      "title": "Logging system",
+      "priority": "Low",
+      "suggested_owner_role": "Backend Engineer",
+      "suggested_deadline_days": 3,
+      "rationale": "Operationally valuable, but not required to complete the immediate core feature set.",
+      "blockers": [],
+      "key_risks": [
+        "Inconsistent log standards",
+        "Extra overhead without immediate benefit"
+      ]
+    },
+    {
+      "id": 14,
+      "title": "Error handling middleware",
+      "priority": "High",
+      "suggested_owner_role": "Backend Engineer",
+      "suggested_deadline_days": 2,
+      "rationale": "Foundational reliability work that supports the API surface and reduces debugging risk.",
+      "blockers": [
+        "User login API"
+      ],
+      "key_risks": [
+        "Unhandled edge cases remain",
+        "May require refactoring handlers"
+      ]
+    },
+    {
+      "id": 15,
+      "title": "Frontend unit tests",
+      "priority": "Low",
+      "suggested_owner_role": "QA Engineer",
+      "suggested_deadline_days": 3,
+      "rationale": "Good quality improvement, but can follow core UI delivery.",
+      "blockers": [
+        "Login UI page",
+        "User profile page UI"
+      ],
+      "key_risks": [
+        "Coverage gaps",
+        "Maintenance burden"
+      ]
+    },
+    {
+      "id": 16,
+      "title": "User registration API",
+      "priority": "High",
+      "suggested_owner_role": "Backend Engineer",
+      "suggested_deadline_days": 5,
+      "rationale": "Major core feature and prerequisite for registration UI, roles, and downstream user management.",
+      "blockers": [
+        "Database schema setup"
+      ],
+      "key_risks": [
+        "Schema coupling",
+        "Validation/security defects"
+      ]
+    },
+    {
+      "id": 17,
+      "title": "Registration UI",
+      "priority": "High",
+      "suggested_owner_role": "Frontend Engineer",
+      "suggested_deadline_days": 3,
+      "rationale": "Completes the signup flow and depends directly on the registration API.",
+      "blockers": [
+        "User registration API"
+      ],
+      "key_risks": [
+        "Form validation issues",
+        "API contract changes"
+      ]
+    },
+    {
+      "id": 18,
+      "title": "Security audit",
+      "priority": "High",
+      "suggested_owner_role": "Security Engineer",
+      "suggested_deadline_days": 7,
+      "rationale": "Critical review for authentication and user management flows before broader release.",
+      "blockers": [
+        "User login API",
+        "User registration API"
+      ],
+      "key_risks": [
+        "Late discovery of vulnerabilities",
+        "Remediation scope expansion"
+      ]
+    },
+    {
+      "id": 19,
+      "title": "Performance optimization",
+      "priority": "Low",
+      "suggested_owner_role": "Backend Engineer",
+      "suggested_deadline_days": 5,
+      "rationale": "Nice-to-have unless performance issues are proven; not required for first sprint delivery.",
+      "blockers": [
+        "User login API"
+      ],
+      "key_risks": [
+        "Premature optimization",
+        "Limited measurable impact"
+      ]
+    },
+    {
+      "id": 20,
+      "title": "Deployment to staging",
+      "priority": "High",
+      "suggested_owner_role": "DevOps Engineer",
+      "suggested_deadline_days": 3,
+      "rationale": "Important integration milestone that validates the pipeline and deployability of completed work.",
+      "blockers": [
+        "CI/CD pipeline setup"
+      ],
+      "key_risks": [
+        "Environment configuration issues",
+        "Deployment failures"
+      ]
+    },
+    {
+      "id": 21,
+      "title": "Database indexing",
+      "priority": "Low",
+      "suggested_owner_role": "Backend Engineer",
+      "suggested_deadline_days": 2,
+      "rationale": "Optimization task that is useful after schema and query patterns are established.",
+      "blockers": [
+        "Database schema setup"
+      ],
+      "key_risks": [
+        "Indexes added too early or incorrectly",
+        "Limited benefit without real load data"
+      ]
+    },
+    {
+      "id": 22,
+      "title": "User roles system",
+      "priority": "Medium",
+      "suggested_owner_role": "Backend Engineer",
+      "suggested_deadline_days": 7,
+      "rationale": "Important access-control feature, but best done after registration is in place.",
+      "blockers": [
+        "User registration API"
+      ],
+      "key_risks": [
+        "Permission model complexity",
+        "Security misconfiguration"
+      ]
+    },
+    {
+      "id": 23,
+      "title": "Admin dashboard UI",
+      "priority": "Low",
+      "suggested_owner_role": "Frontend Engineer",
+      "suggested_deadline_days": 4,
+      "rationale": "Depends on roles/permissions and is not critical for initial user-facing release.",
+      "blockers": [
+        "User roles system"
+      ],
+      "key_risks": [
+        "Changing admin requirements",
+        "Backend contract dependencies"
+      ]
+    },
+    {
+      "id": 24,
+      "title": "End-to-end tests",
+      "priority": "High",
+      "suggested_owner_role": "QA Engineer",
+      "suggested_deadline_days": 6,
+      "rationale": "Essential validation for critical auth and registration flows before staging/release confidence.",
+      "blockers": [
+        "Registration UI",
+        "Login UI page"
+      ],
+      "key_risks": [
+        "Flaky tests",
+        "Environment dependency issues"
+      ]
+    },
+    {
+      "id": 25,
+      "title": "API documentation",
+      "priority": "Low",
+      "suggested_owner_role": "Backend Engineer",
+      "suggested_deadline_days": 2,
+      "rationale": "Useful supporting work, but not a delivery blocker for the main sprint goal.",
+      "blockers": [],
+      "key_risks": [
+        "Docs drift from implementation",
+        "Incomplete endpoint coverage"
+      ]
+    }
+  ],
+  "sprint_plan": {
+    "summary": "Focus the sprint on fixing and hardening authentication, establishing the database and delivery pipeline, and completing the minimal login/registration path with tests. Defer lower-value polish and optimization work until the core flow is stable.",
+    "top_priorities": [
+      "Fix the login bug and complete the core login API",
+      "Set up the database schema and error handling foundation",
+      "Deliver registration, login UI, and supporting tests",
+      "Establish CI/CD and deploy to staging",
+      "Run a security audit before expanding scope"
+    ],
+    "major_blockers": [
+      "Database schema setup blocks registration and roles",
+      "User login API blocks UI, tests, password reset, session handling, and security review",
+      "CI/CD pipeline setup blocks staging deployment",
+      "Email service integration blocks password reset"
+    ],
+    "major_risks": [
+      "Authentication defects could cascade across many dependent tasks",
+      "Security vulnerabilities may be discovered late if audit is delayed",
+      "Pipeline or environment issues could slow delivery to staging",
+      "Cross-team dependencies may create schedule slippage"
+    ]
+  }
+}
